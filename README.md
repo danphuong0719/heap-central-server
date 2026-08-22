@@ -135,7 +135,19 @@ Open these pages in the browser:
 
 The extension uses a single configured backend URL, stored in Chrome local storage instead of an array of URLs.
 
-Use either of these storage keys:
+Important: the default backend URL is hardcoded in code to port `3000`, so the extension will use `http://localhost:3000/api/events` by default unless you override it in storage.
+
+File to edit if you want a different default port:
+
+- `chrome-extension/src/background.js`
+
+Look for the value:
+
+```js
+const DEFAULT_SERVER_URL = "http://localhost:3000/api/events";
+```
+
+Use either of these storage keys to override it:
 
 ```js
 chrome.storage.local.set({
@@ -162,7 +174,7 @@ http://localhost:3000/api/events
 Important:
 
 - the URL must point to the same port where the Next.js app is running
-- if you start the app on `3001`, update the value to `http://localhost:3001/api/events`
+- if you start the app on a different port, update the value to match that port, or change the hardcoded default in `chrome-extension/src/background.js`
 
 ## Test the full flow
 
@@ -333,7 +345,6 @@ What is still intentionally simplified:
 ## Additional documentation
 
 - [ARCHITECTURE_AND_SIMPLE_SOLUTION.md](./ARCHITECTURE_AND_SIMPLE_SOLUTION.md)
-- [IMPLEMENTATION_COMPLIANCE_REVIEW.md](./IMPLEMENTATION_COMPLIANCE_REVIEW.md)
 
 ## Quick start summary
 
@@ -346,7 +357,7 @@ pnpm dev
 Then:
 
 1. load the extension from `chrome-extension/`
-2. set the `serverUrl` in `chrome.storage.local`
+2. set the `serverUrl` in `chrome.storage.local` or leave the default if you use localhost:3000
 3. visit a supported article page
 4. view `/dashboard`, `/articles`, and `/sessions`
 5. confirm events are arriving in `/api/events`

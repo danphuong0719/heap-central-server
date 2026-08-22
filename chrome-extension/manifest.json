@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Heap Reading Tracker (MVP)",
+  "version": "0.1.0",
+  "description": "Minimum scaffold extension for the internship test",
+  "permissions": ["storage","tabs","scripting","alarms"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.vnexpress.net/*","*://*.dantri.com.vn/*","*://*.tuoitre.vn/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": ["*://*.vnexpress.net/*","*://*.dantri.com.vn/*","*://*.tuoitre.vn/*"]
+}
